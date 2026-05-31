@@ -1,0 +1,8 @@
+<select name="sel_category" id="sel_category">
+    <option>
+        ---SELECT---
+    </option>
+    {% for i in subcategory %}
+    <option value="{{i.id}}">{{i.subcategory_name}}</option>
+    {% endfor %}
+</select>

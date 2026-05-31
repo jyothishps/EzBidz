@@ -1,0 +1,135 @@
+{% load static %}
+{% block content %}
+{% include 'Admin/Head.html' %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Complaints</title>
+</head>
+<body>
+    <!-- <h1 align="center">Complaints</h1>
+    <table border="1" align="center">
+        <tr>
+            <th>#</th>
+            <th>Date</th>
+            <th>Seller</th>
+            <th>Title</th>
+            <th>Content</th>
+            <th>Action</th>
+        </tr>
+        {% for i in result %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{i.complaint_date}}</td>
+            <td>{{i.seller.seller_name}}</td>
+            <td>{{i.complaint_title}}</td>
+            <td>{{i.complaint_content}}</td>
+            <td><a href="{% url 'Admin:reply' i.id %}">Reply</a></td>
+        </tr>
+        {% endfor %}
+    </table> -->
+
+    <div class="pagetitle">
+        <h1>Complaints</h1>
+        <nav>
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'Admin:adminhome' %}">Home</a></li>
+            <li class="breadcrumb-item active">Complaints</li>
+          </ol>
+        </nav>
+    </div>
+  
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">Seller Complaints</h5>
+        <!-- ERROR -->
+        {% if result1 %}
+        <!-- Default Table -->
+        <table class="table">
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Date</th>
+              <th scope="col">Seller</th>
+              <th scope="col">Against</th>
+              <th scope="col">Title</th>
+              <th scope="col">Content</th>
+              <th scope="col">Reply</th>
+            </tr>
+          </thead>
+          <tbody>
+              {% for i in result1 %}
+            <tr>
+              <th scope="row">{{forloop.counter}}</th>
+              <td>{{i.complaint_date}}</td>
+              <td>{{i.seller.seller_name}}</td>
+              <td>{{i.complaint_against}}</td>
+              <td>{{i.complaint_title}}</td>
+              <td>{{i.complaint_content}}</td>
+              <td>{% if i.complaint_status == 0 %}
+                <a href="{% url 'Admin:reply' i.id %}">Reply</a>
+                  {% else %}
+                  {{i.complaint_reply}}
+                  {% endif %}
+              </td>
+          </tr>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% else %}
+        <span class="badge border-primary border-1 text-danger">Empty</span>
+        {% endif %}
+      </div>
+    </div> 
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">Bidder Complaints</h5>
+        <!-- ERROR -->
+        {% if result2 %}
+        <!-- Default Table -->
+        <table class="table">
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Date</th>
+              <th scope="col">Bidder</th>
+              <th scope="col">Against</th>
+              <th scope="col">Title</th>
+              <th scope="col">Content</th>
+              <th scope="col">Reply</th>
+            </tr>
+          </thead>
+          <tbody>
+              {% for i in result2 %}
+            <tr>
+              <th scope="row">{{forloop.counter}}</th>
+              <td>{{i.complaint_date}}</td>
+              <td>{{i.bidder.bidder_name}}</td>
+              <td>{{i.complaint_against}}</td>
+              <td>{{i.complaint_title}}</td>
+              <td>{{i.complaint_content}}</td>
+              <td>{% if i.complaint_status == 0 %}
+                <a href="{% url 'Admin:reply' i.id %}">Reply</a>
+                  {% else %}
+                  {{i.complaint_reply}}
+                  {% endif %}
+              </td>
+          </tr>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% else %}
+        <span class="badge border-primary border-1 text-danger">Empty</span>
+        {% endif %}
+      </div>
+    </div> 
+</body>
+</html>
+
+{% include 'Admin/Foot.html' %}
+{% endblock %}

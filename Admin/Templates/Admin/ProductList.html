@@ -1,0 +1,94 @@
+{% load static %} 
+{% block content %} 
+{% include 'Admin/Head.html' %}
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product List</title>
+  </head>
+  <body>
+   
+    <div class="pagetitle">
+      <h1>Products</h1>
+      <nav>
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="{% url 'Admin:adminhome' %}">Home</a></li>
+          <li class="breadcrumb-item active">Products List</li>
+        </ol>
+      </nav>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <h5 class="card-title"></h5>
+      {% if products %}
+      <!-- Default Table -->
+      <table class="table">
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">Date</th>
+            <th scope="col">Seller</th>
+            <th scope="col">Product Name</th>
+            <th scope="col">Product Photo</th>
+            <th scope="col">Scheduled Date</th>
+            <th scope="col">Starting Time</th>
+            <th scope="col">Price</th>
+            <th scope="col">Won Price</th>
+            <th scope="col">Status</th>
+            <th scope="col">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+            {% for i in products %}
+          <tr>
+            <th scope="row">{{forloop.counter}}</th>
+            <td>{{i.auctionhead_date}}</td> 
+                <td>{{i.product.seller.seller_name}}</td>
+                <td>{{i.product.product_name}}</td> 
+                <td>
+                  <a href="{{ i.product.product_photo.url }}" target="_blank">
+                    <img src="{{ i.product.product_photo.url }}" alt="Product" class="img-thumbnail rounded" width="120">
+                </a></td> 
+                <td>{{i.auctionhead_todate}}</td> 
+                <td>{{i.auction_starttime}}</td>  
+                <td>{{i.auctionhead_amount}}</td>
+                <td>{% if i.auctionhead_status == 2 or i.auctionhead_status == 3 %}
+                    {{i.auction_totalamount}}
+                    {% else %}
+                    <p>N/A</p>
+                    {% endif %}
+                </td> 
+                <td>
+                    {% if i.auctionhead_status == 0 %}
+                    <p class="text-muted">Upcoming</p>
+                    {% elif i.auctionhead_status == 1 %}
+                    <p class="text-success">Live</p>
+                    {% elif i.auctionhead_status == 2 %}
+                    <p class="text-danger">Closed</p>
+                    {% else %}
+                    <p class="text-danger">Sold Out</p>
+                    {% endif %}
+                </td>
+                <td>
+                  <a style="color:white" href="{% url 'Admin:delauction' i.id %}" class="delete"><button class="btn btn-danger">
+                    <i class="bi bi-trash"></i></a>
+                  </button>
+                </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <span class="badge border-primary border-1 text-danger">Empty</span>
+{% endif %}
+    </div>
+  </div> 
+  </body>
+</html>
+
+{% include 'Admin/Foot.html' %} 
+{% endblock %}

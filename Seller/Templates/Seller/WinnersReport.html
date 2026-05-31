@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auction List</title>
+</head>
+<body>
+    <h1 align="center">Auctions</h1>
+
+    {% if auction %}
+    <table cellpadding="10" align="center" border="1">
+        <tr>
+            <td>#</td>
+            <td>Name</td>
+            <td>Photo</td>
+            <td>Email</td>
+            <td>Final Amount</td>
+            <td>Product</td>
+            <td>Total Amount</td>
+            <td>Winner</td>
+            <td>Status</td>
+            <td>Payment Status</td>
+            <td>Action</td>
+        </tr>
+        {% for i in auction %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td><img src="{{ i.product.product_photo.url }}" width="100" height="100" alt=""></td>
+            <td>{{ i.auctionhead_amount }}</td>
+            <td>{{ i.auctionhead_date }}</td>
+            <td>{{ i.auctionhead_todate }}</td>
+            <td>{{ i.auction_starttime }}</td>
+            <td>
+                {% if i.auction_totalamount %}
+                {{ i.auction_totalamount }}
+                {% else %}
+                <span style="color: red;">N/A</span>
+                {% endif %}
+            </td>
+            <td>
+                {% if i.tbl_auctionbody_set.first.bidder %}
+                <a href="{% url 'Seller:winbidder' i.id %}">{{ i.tbl_auctionbody_set.first.bidder.bidder_name }}</a>
+                {% else %}
+                N/A
+                {% endif %}
+            </td>
+            <td>
+                {% if i.auctionhead_status == 1 %}
+                    Live
+                {% elif i.auctionhead_status == 2 or i.auctionhead_status == 3 %}
+                    Ended
+                {% else %}
+                    <a href="{% url 'Seller:auctionupdation' i.id 1 %}">Start</a>
+                {% endif %}
+            </td>
+            <td>
+                {% if i.auctionhead_status == 3 %}
+                    Completed
+                {% else %}
+                    Pending
+                {% endif %}
+            </td>
+            <td><a href="{% url 'Seller:auctiondetails' i.id %}">Details</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p align="center" style="color: red; font-size: 18px;">No Auctions Available</p>
+    {% endif %}
+
+</body>
+</html>

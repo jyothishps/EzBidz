@@ -1,0 +1,239 @@
+{% load static %}
+{% block content %}
+{% include 'Bidder/Head.html' %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* Full-Screen Container Styling */
+        .container {
+            width: 100%;
+            max-width: 100%;
+            /* Ensure the container takes full width */
+            padding: 20px;
+            margin: 0 auto;
+        }
+
+        /* Auction Card Styling */
+.auction-card {
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+    padding: 20px;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    gap: 24px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    border-left: 4px solid orangered    ;
+}
+
+.auction-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+}
+
+.auction-card img {
+    width: 160px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.auction-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.auction-info h5.product-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.auction-info p {
+    margin: 5px 0;
+    font-size: 15px;
+    color: #444;
+}
+
+.auction-info p strong {
+    color: #000;
+}
+
+.auction-actions {
+    margin-top: 12px;
+}
+
+.auction-actions a {
+    color: #0d6efd;
+    font-weight: 500;
+    text-decoration: underline;
+    margin-right: 10px;
+    transition: color 0.2s;
+}
+
+.auction-actions a:hover {
+    color: #0a58ca;
+}
+
+.status-completed {
+    background-color: #d4edda;
+    color: #155724;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 5px;
+    display: inline-block;
+}
+
+.status-pending {
+    background-color: #fff3cd;
+    color: #856404;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 5px;
+    display: inline-block;
+}
+
+.no-auctions {
+    text-align: center;
+    font-size: 18px;
+    font-weight: 500;
+    color: #dc3545;
+    margin-top: 30px;
+}
+
+@media (max-width: 768px) {
+    .auction-card {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 16px;
+    }
+
+    .auction-card img {
+        width: 100%;
+        height: auto;
+    }
+
+    .auction-info {
+        align-items: center;
+    }
+
+    .auction-actions {
+        text-align: center;
+    }
+}
+
+.font {
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+    </style>
+</head>
+
+<body>
+    <!-- <table cellpadding="10">
+        <tr>
+            <td>#</td>
+            <td>Product</td>
+            <td>Amount</td>
+            <td>Date</td>
+            <td>Start Time</td>
+            <td>Seller</td>
+            <td>Amount</td>
+            <td>Status</td>
+        </tr>
+        {% for i in auction %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td><img src="{{i.auction.product.product_photo.url}}" width="100" height="100" alt=""></td>
+            <td>{{i.auction.auctionhead_amount}}</td>
+            <td>{{i.auction.auctionhead_todate}}</td>
+            <td>{{i.auction.auction_starttime}}</td>
+
+            <td>{{i.auctionbody_amount}}</td>
+            <td>
+                {% if i.auction.auctionhead_status == 3 %}
+                Payment Completed
+                {% else %}
+                Auction Completed | <a href="{% url 'Bidder:auctionpayment' i.id %}">Payment</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %} -->
+    <div class="page-title dark-background" data-aos="fade">
+        <div class="container position-relative">
+            <h1>My Auctions</h1>
+            <nav class="breadcrumbs">
+                <ol>
+                    <li><a href="{% url 'Bidder:bidderhome' %}">Home</a></li>
+                    <li class="current">My Auctions</li>
+                </ol>
+            </nav>
+        </div>
+    </div><!-- End Page Title -->
+    <section id="portfolio-details" class="portfolio-details section">
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+            <div class="row gy-4">
+                <div class="col-lg-12">
+                        <div class="card-list-wrapper">
+                            {% if auction %}
+                                {% for i in auction %}
+                                    <div class="auction-card">
+                                        <img src="{{ i.auction.product.product_photo.url }}" alt="Product Photo">
+                                        <div class="auction-info">
+                                            <h5 class="product-title">{{ i.auction.product.product_name }}</h5>
+                                            <p class="font"><a href="{% url 'Bidder:productseller' i.auction.seller_id %}">{{ i.auction.product.seller.seller_name }}</a></p>
+                                            <p class="font"><strong>{{ i.auction.auctionhead_todate }} at {{ i.auction.auction_starttime }}</strong></p>
+                                            <p class="font"><strong>Starting Bid: <span style="color: darkred;">₹{{ i.auction.auctionhead_amount }}</span></strong></p>
+                                            <p class="font"><strong>Final Bid: <span style="color: green;">₹{{ i.auctionbody_amount }}</span></strong></p>
+                                            
+                                            <div class="auction-actions">
+                                                {% if i.auction.auctionhead_status == 3 %}
+                                                    <span class="font status-completed">Paid</span>
+                                                {% elif i.auction.auctionhead_status == 4 %}
+                                                    <span class="font status-completed">Cash on Delivery</span>
+                                                {% else %}
+                                                    <!-- <span class="status-pending">Auction Completed</span> <br> -->
+                                                    <strong><p class="font">Payment: </strong><a href="{% url 'Bidder:auctionpayment' i.id %}">Card</a>or 
+                                                        <a href="{% url 'Bidder:cashondelivery' i.id %}">Cash on Delivery</a></p>          
+                                                {% endif %}
+                                            </div>
+                                            <div class="mt-3">
+                                                <a href="{% url 'Bidder:productdetails' i.auction_id %}" class="btn btn-outline-info" title="Info" style="font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">Details
+                                                </a>
+                                            </div>
+                                            <p align="right" class="font"><strong>
+                                                {% if i.auction.auctionhead_status == 2 or i.auction.auctionhead_status == 3 or i.auction.auctionhead_status == 4 %}
+                                                <a href="{% url 'Bidder:biddercomplaint' i.auction.id %}" class="text-danger action-link"> Raise a Complaint </a>
+                                                {% endif %}
+                                            </strong></p>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            {% else %}
+                                <p class="no-auctions">No Auctions Available</p>
+                            {% endif %}
+                        </div>
+                    </div>
+            </div>
+        </div>
+    </section>
+
+
+</body>
+
+</html>
+
+{% include 'Bidder/Foot.html' %}
+{% endblock %}

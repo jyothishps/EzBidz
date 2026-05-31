@@ -1,0 +1,107 @@
+{% load static %}
+{% block content %}
+{% include 'Admin/Head.html' %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="" method="post">
+        {% csrf_token %}
+        
+
+    <div class="pagetitle">
+        <h1>Add Place</h1>
+        <nav>
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'Admin:adminhome' %}">Home</a></li>
+            <li class="breadcrumb-item active">Place</li>
+          </ol>
+        </nav>
+      </div>
+  
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title"></h5>
+          <form action="" method="post">
+            {% csrf_token %}
+            <div class="row mb-3">
+                <label class="col-sm-2 col-form-label">District:</label>
+                  <div class="col-sm-10">
+                    <select class="form-select" aria-label="Default select example" name="sel_district">
+                        <option selected>--SELECT--</option>
+                        {% for i in result %}
+                        <option {% if i.id == rr.district.id %}{% endif %}value="{{i.id}}">{{i.district_name}}</option>
+                        {%endfor%}
+                    </select>
+                  </div>
+              <label for="inputEmail3" class="col-sm-2 col-form-label">Enter Place Name:</label>
+              <div class="col-sm-10">
+                <input
+                  type="text"
+                  class="form-control"
+                  id="inputText"
+                  name="sel_place"
+                />
+              </div>
+              
+            </div>
+            <div class="text-center">
+              <input type="submit" class="btn btn-primary" value="Submit">
+              <button type="reset" class="btn btn-secondary">Reset</button>
+            </div>
+          </form>
+        </div>
+      </div>
+  
+  
+      
+  
+      <div class="card">
+          <div class="card-body">
+            <h5 class="card-title">Place</h5>
+            {% if pl %}
+            <!-- Default Table -->
+            <table class="table">
+              <thead>
+                <tr>
+                  <th scope="col">#</th>
+                  <th scope="col">District</th>
+                  <th scope="col">Place</th>
+                  <th scope="col">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                  {% for i in pl %}
+                <tr>
+                    <td>{{forloop.counter}}</td>
+                    <td>{{i.district.district_name}}</td>
+                    <td>{{i.place_name}}</td>
+                    <td><a style="color:white" href="{% url 'Admin:delplace' i.id %}" class="delete"><button class="btn btn-danger">
+                      <i class="bi bi-trash"></i></a>
+                    </button>
+                    <a style="color:white" href="{% url 'Admin:editplace' i.id %}" class="edit"><button class="btn btn-warning">
+                      <i class="bi bi-pencil"></i></a>
+                    </button></td>
+
+                    <!-- Error -->
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+            {% else %}
+            <span class="badge border-primary border-1 text-danger">Empty</span>
+      {% endif %}
+          </div>
+        </div> 
+</body>
+</html>
+
+
+
+{% include 'Admin/Foot.html' %}
+{% endblock %}

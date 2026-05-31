@@ -1,0 +1,258 @@
+{% load static %}
+{% block content %}
+{% include 'Seller/Head.html' %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile</title>
+    <style>
+        /* Container Styling */
+.container2 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    background-color: #f8f9fa; /* Light background for the page */
+}
+
+/* Profile Card Styling */
+.profile-card {
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    width: 100%;
+    max-width: 500px; /* Limit width for better readability */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.profile-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Form Styling */
+.edit-profile-form {
+    width: 100%;
+}
+
+.edit-profile-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.edit-profile-table th, .edit-profile-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.edit-profile-table th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+    color: #333;
+    width: 30%; /* Fixed width for labels */
+}
+
+.edit-profile-table td {
+    color: #555;
+}
+
+/* Input Styling */
+.form-input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-input:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+    outline: none;
+}
+
+/* File Input Styling */
+.file-input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px;
+    background-color: #f8f9fa;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.file-input:hover {
+    background-color: #e9ecef;
+}
+
+/* Image Styling */
+.profile-photo, .proof-photo {
+    border-radius: 10px;
+    border: 3px solid orange;
+    padding: 5px;
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    margin-bottom: 10px;
+}
+
+.proof-photo {
+    border-color: #28a745; /* Green border for proof photo */
+    width:200px;
+}
+
+/* Submit Button Styling */
+.submit-btn {
+    background-color: #007bff;
+    color: #fff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.submit-btn:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .edit-profile-table th, .edit-profile-table td {
+        padding: 8px;
+    }
+
+    .profile-photo, .proof-photo {
+        width: 80px;
+        height: 80px;
+    }
+
+    .submit-btn {
+        padding: 8px 16px;
+        font-size: 14px;
+    }
+}
+    </style>
+</head>
+
+<body>
+    
+    <!-- Page Title -->
+    <div class="page-title dark-background" data-aos="fade">
+        <div class="container position-relative">
+            <h1>Edit Profile</h1>
+            <nav class="breadcrumbs">
+                <ol>
+                    <li><a href="{% url 'Seller:sellerhome' %}">Home</a></li>
+                    <li><a href="{% url 'Seller:sellerprofile' %}">Profile</a></li>
+                    <li class="current">Edit Profile</li>
+                </ol>
+            </nav>
+        </div>
+    </div><!-- End Page Title -->
+
+    <section id="portfolio-details" class="portfolio-details section">
+
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+            <div class="row gy-4">
+
+                <div class="container2">
+                    <div class="col-lg-4">
+                        <div class="portfolio-info profile-card" data-aos="fade-up" data-aos-delay="200">
+                            <h3>Edit Profile</h3>
+                            <form method="post" enctype="multipart/form-data" class="edit-profile-form">
+                                {% csrf_token %}
+                                <table class="edit-profile-table">
+                                    <tr>
+                                        <td colspan="2" align="center">
+                                            <a href="{{ a.seller_photo.url }}" target="_blank">
+                                                <img src="{{ a.seller_photo.url }}" alt="Seller Photo" class="profile-photo" name="seller_photo">
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="2" align="center">
+                                            <input type="file" name="seller_photo" class="file-input" accept="image/*" required>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th>Name</th>
+                                        <td>
+                                            <input type="text" name="seller_name" value="{{ a.seller_name }}" class="form-input" required 
+                                                   pattern="^[A-Za-z\s]{3,50}$" 
+                                                   title="Name must only contain letters and spaces, and be between 3 to 50 characters.">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th>Email</th>
+                                        <td>
+                                            <input type="email" name="seller_email" value="{{ a.seller_email }}" class="form-input" required
+                                            pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+                                                   title="Enter a valid email address.">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th>Contact</th>
+                                        <td>
+                                            <input type="text" name="seller_contact" value="{{ a.seller_contact }}" class="form-input" required
+                                                   pattern="^[6-9]\d{9}$" 
+                                                   title="Enter a valid 10-digit mobile number starting with 6, 7, 8, or 9.">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th>Address</th>
+                                        <td>
+                                            <input type="text" name="seller_address" value="{{ a.seller_address }}" class="form-input" required
+                                                   minlength="10" maxlength="255"
+                                                   title="Address must be between 10 to 255 characters.">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="2" align="center">
+                                            <a href="{{ a.seller_proof.url }}" target="_blank">
+                                                <img src="{{ a.seller_proof.url }}" alt="Seller Proof" class="proof-photo">
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="2" align="center">
+                                            <input type="file" name="seller_proof" class="file-input" accept=".pdf,.jpg,.jpeg,.png" required
+                                                   title="Proof file must be in .pdf, .jpg, .jpeg, or .png format.">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="2" align="center">
+                                            <input type="submit" value="Save Changes" class="submit-btn">
+                                        </td>
+                                    </tr>
+                                </table>
+                            </form>
+                            
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+</body>
+
+</html>
+
+{% include 'Seller/Foot.html' %}
+{% endblock %}

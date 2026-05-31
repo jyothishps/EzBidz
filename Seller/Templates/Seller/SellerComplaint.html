@@ -1,0 +1,119 @@
+{% load static %}
+{% block content %}
+{% include 'Seller/Head.html' %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Give Complaints</title>
+</head>
+
+<body>
+    <!-- Page Title -->
+    <div class="page-title dark-background" data-aos="fade">
+        <div class="container position-relative">
+            <h1>Raise a Complaint</h1>
+            <nav class="breadcrumbs">
+                <ol>
+                    <li><a href="{% url 'Seller:sellerhome' %}">Home</a></li>
+                    <li><a href="{% url 'Seller:auctionlist' %}">Auctions</a></li>
+                    <li class="current">Raise a Complaint</li>
+                </ol>
+            </nav>
+        </div>
+    </div><!-- End Page Title -->
+    <br>
+    <br>
+    <!-- <form method="post">
+        {% csrf_token %}
+        <table border="1" align="center">
+            <tr>
+                <td>Title:</td>
+                <td><input type="text" name="txt_title" id="txt_title"></td>
+            </tr>
+            <tr>
+                <td>Content:</td>
+                <td><input type="text" name="txt_content" id="txt_content"></td>
+            </tr>
+            <tr>
+                <td colspan="2"><input type="submit" value="Submit"></td>
+            </tr>
+            
+        </table>
+    </form>
+    <br>
+    <table border="1" align="center">
+        <tr>
+            <th>#</th>
+            <th>Date</th>
+            <th>Seller</th>
+            <th>Title</th>
+            <th>Content</th>
+            <th>Reply</th>
+            <th>Action</th>
+        </tr>
+        {% for i in result %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{i.complaint_date}}</td>
+            <td>{{i.seller.seller_name}}</td>
+            <td>{{i.complaint_title}}</td>
+            <td>{{i.complaint_content}}</td>
+            <td>{{i.complaint_reply}}</td>
+            <td><a href="{% url 'Admin:delcategory' i.id %}">Delete</a></td>
+        </tr>
+        {% endfor %}
+    </table> -->
+
+
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+      
+          <form method="post" data-aos="fade-up" data-aos-delay="500" 
+                class="p-4 rounded-4 bg-white shadow" 
+                style="box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);">
+            {% csrf_token %}
+      
+            <div class="mb-4 text-center">
+              <h4 style="color: orangered;"><b>Submit a Complaint</b></h4>
+              <p class="text-muted fst-italic">
+                If there's any issue feel free to share it with us!
+              </p>
+            </div>
+      
+            <div class="row gy-4">
+              <div class="col-md-12">
+                <input type="text" class="form-control shadow-sm" name="txt_title" placeholder="Title" required>
+              </div> 
+      
+              <div class="col-md-12">
+                <textarea class="form-control shadow-sm" name="txt_content" rows="4" placeholder="Content" required></textarea>
+              </div>
+      
+              <div class="col-md-12 text-center">
+                <input type="submit" value="Submit" name="btn_submit" 
+                       class="btn px-4 py-2 shadow" 
+                       style="background-color: orangered; color: white; border-radius: 20px;">
+              </div>
+            </div>
+      
+            {% if msg %}
+            <script>
+              alert("{{ msg }}");
+            </script>
+            {% endif %}
+          </form>
+      
+        </div>
+      </div>
+      <br>
+      <br>
+</body>
+
+</html>
+
+{% include 'Bidder/Foot.html' %}
+{% endblock %}

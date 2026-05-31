@@ -1,0 +1,148 @@
+{% load static %}
+{% block content %}
+{% include 'Admin/Head.html' %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+        <!-- <table border="1" align="center">
+            <tr>
+                <td>Category:</td>
+                <td><select name="Category" id="Category">
+                    <option>
+                        ---SELECT---
+                    </option>
+                    {% for i in result %}
+                    <option {% if i.id == r.category_id %}
+                            selected
+                            {% endif %} 
+                            value="{{i.id}}">{{i.category_name}}</option>
+                    {% endfor %}
+                    
+
+                </select></td>
+            </tr>
+            <tr>
+                <td>Sub Category:</td>
+                <td><input type="text" name="subcat" id="subcat" value="{{r.subcategory_name}}"></td>
+            </tr>
+            <tr>
+                <td colspan="2"><input type="submit" value="Add"></td>
+            </tr>
+           
+        </table>
+        <br>
+    </form>
+    <table border="1" align="center">
+        <tr>
+            <th>#</th>
+            <th>Category</th>
+            <th>Sub Category</th>
+            <th>Action</th>
+        </tr>
+        {% for i in sub %}
+        <tr> 
+            <td>{{forloop.counter}}</td>
+            <td>{{i.category.category_name}}</td> 
+            <td>{{i.subcategory_name}}</td>  
+            <td><a href="{% url 'Admin:delsubcategory' i.id %}">Delete</a></td>
+            <td><a href="{% url 'Admin:editsubcategory' i.id %}">Edit</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+    
+</body> -->
+
+<div class="pagetitle">
+    <h1>Add Subcategory</h1>
+    <nav>
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'Admin:adminhome' %}">Home</a></li>
+        <li class="breadcrumb-item active">Sub Category</li>
+      </ol>
+    </nav>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <h5 class="card-title"></h5>
+      <form action="" method="post">
+        {% csrf_token %}
+        <div class="row mb-3">
+            <label class="col-sm-2 col-form-label">Category:</label>
+              <div class="col-sm-10">
+                <select class="form-select" aria-label="Default select example" name="Category">
+                    <option selected>--SELECT--</option>
+                    {% for i in result %}
+                    <option {% if i.id == rr.district.id %}{% endif %}value="{{i.id}}">{{i.category_name}}</option>
+                    {%endfor%}
+                </select>
+              </div>
+          <label for="inputEmail3" class="col-sm-2 col-form-label">Enter Sub Category:</label>
+          <div class="col-sm-10">
+            <input
+              type="text"
+              class="form-control"
+              id="inputText"
+              name="subcat"
+              value="{{r.subcategory_name}}"
+            />
+          </div>
+          
+        </div>
+        <div class="text-center">
+          <input type="submit" class="btn btn-primary" value="Submit">
+          <button type="reset" class="btn btn-secondary">Reset</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  
+
+  <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">Sub Categories</h5>
+        {% if sub %}
+        <!-- Default Table -->
+        <table class="table">
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Category</th>
+              <th scope="col">Sub Category</th>
+              <th scope="col">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+              {% for i in sub %}
+            <tr>
+                <td>{{forloop.counter}}</td>
+                <td>{{i.category.category_name}}</td> 
+                <td>{{i.subcategory_name}}</td>  
+                <td><a style="color:white" href="{% url 'Admin:delsubcategory' i.id %}" class="delete"><button class="btn btn-danger">
+                    <i class="bi bi-trash"></i></a>
+                  </button>
+                  <a style="color:white" href="{% url 'Admin:editsubcategory' i.id %}" class="edit"><button class="btn btn-warning">
+                    <i class="bi bi-pencil"></i></a>
+                  </button></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% else %}
+        <span class="badge border-primary border-1 text-danger">Empty</span>
+  {% endif %}
+      </div>
+    </div> 
+</body>
+</html>
+
+{% include 'Admin/Foot.html' %}
+{% endblock %}

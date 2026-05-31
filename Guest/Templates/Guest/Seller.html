@@ -1,0 +1,184 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seller Registration</title>
+</head>
+<body>
+    <h1 align="center">Sign Up as Seller</h1>
+    <form action="" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <table align="center" border="1">
+            <tr>
+                <td>Name:</td>
+                <td><input type="text" name="txt_name" id="txt_name" required></td>
+            </tr>
+            <tr>
+                <td>Address:</td>
+                <td><textarea name="txt_address" id="txt_address" required></textarea></td>
+            </tr>
+            <tr>
+                <td>Contact:</td>
+                <td><input type="text" name="txt_contact" id="txt_contact" required></td>
+            </tr>
+            <tr>
+                <td>District:</td>
+                <td><select name="sel_district" id="sel_district"  required>
+                    <option value="">---select----</option>
+                    {% for i in result %}
+                    <option value="{{i.id}}">{{i.district_name}}</option>
+                    {%endfor%}
+                </select></td>
+            </tr>
+            <tr>
+                <td>Place:</td>
+               <td><select name="sel_place" id="sel_place" required>
+                    <option value="">---select----</option>
+                </select></td> 
+            </tr>
+            <tr>
+                <td>Photo:</td>
+                <td><input type="file" name="file_photo" id="file_photo" required></td>
+            </tr>
+            <tr>
+                <td>Proof:</td>
+                <td><input type="file" name="file_proof" id="file_proof" required></td>
+            </tr>
+            <tr>
+                <td>Email:</td>
+                <td><input type="email" name="txt_email" id="txt_email" required></td>
+            </tr>
+            <tr>
+                <td>Password:</td>
+                <td><input type="password" name="txt_password" id="txt_password" required></td>
+            </tr>
+            <tr align="center">
+                <td colspan="2"><input type="submit" value="Register" name="btn_submit"></td>
+            </tr>
+        </table>
+    </form>
+</body>
+</html> -->
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Sign Up as Seller</title>
+
+    <!-- Font Icon -->
+    <link rel="stylesheet" href="{% static 'Reg/fonts/material-icon/css/material-design-iconic-font.min.css' %}">
+
+    <!-- Main css -->
+    <link rel="stylesheet" href="{% static 'Reg/css/style.css' %}">
+</head>
+<body>
+
+    <div class="main">
+        <div class="container">
+            <div class="signup-content">
+                <div class="signup-img">
+                    <img src="{% static 'Reg/images/signup.jpg' %}" alt="">
+                </div>
+                <div class="signup-form">
+                    <form method="POST" class="register-form" id="register-form" enctype="multipart/form-data" onsubmit="return validateSellerForm()">
+                        {% csrf_token %}
+                        <h2>Sign Up as Seller</h2>
+                    
+                        <div class="form-group">
+                            <label for="name">Name :</label>
+                            <input type="text" name="txt_name" id="name" required placeholder="Full Name" pattern="[A-Za-z\s]+" title="Only alphabets and spaces allowed">
+                        </div>
+                    
+                        <div class="form-group">
+                            <label for="txt_address">Address :</label>
+                            <textarea name="txt_address" id="txt_address" required placeholder="eg: H No. 6/456, Green Meadows, Vyttila, Kochi - 682019 Kerala"></textarea>
+                        </div>
+                    
+                        <div class="form-group">
+                            <label for="contact">Contact :</label>
+                            <input type="tel" name="txt_contact" id="contact" required pattern="[0-9]{10}" placeholder="10-digit mobile number" title="Enter a 10-digit mobile number">
+                        </div>
+                    
+                        <div class="form-group">
+                            <label for="photo">Photo :</label>
+                            <input type="file" name="file_photo" id="photo" required accept="image/*">
+                        </div>
+                    
+                        <div class="form-group">
+                            <label for="proof">Proof :</label>
+                            <input type="file" name="file_proof" id="proof" required accept=".jpg,.jpeg,.png,.pdf">
+                        </div>
+                    
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">Email ID :</label>
+                                <input type="email" name="txt_email" id="email" required placeholder="example@gmail.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="password">Password :</label>
+                                <input type="password" name="txt_password" id="password" required minlength="6" placeholder="Minimum 6 characters"
+                                       pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+={}\[\]|\\:;,.<>?/-]).{6,}$" 
+                                       title="Password must contain at least one lowercase letter, one uppercase letter, one digit, and one special character">
+                            </div>
+                            
+                        </div>
+                    
+                        <div class="form-submit">
+                            <input type="reset" value="Reset All" class="submit" name="reset" id="reset">
+                            <input type="submit" value="Submit Form" class="submit" name="submit" id="submit">
+                        </div>
+                    
+                        {% if msg %}
+                            <script>
+                                alert("{{msg}}");
+                                window.location = "{% url 'Guest:index' %}";
+                            </script>
+                        {% endif %}
+
+                        {% if err %}
+                            <script>
+                                alert("{{err}}");
+                            </script>
+                        {% endif %}
+
+                    </form>
+                    
+                    <script>
+                    function validateSellerForm() {
+                        const contact = document.getElementById('contact').value.trim();
+                        const password = document.getElementById('password').value.trim();
+                        const email = document.getElementById('email').value.trim();
+                    
+                        const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$/;
+                    
+                        if (!/^\d{10}$/.test(contact)) {
+                            alert("Please enter a valid 10-digit contact number.");
+                            return false;
+                        }
+                    
+                        if (password.length < 6) {
+                            alert("Password must be at least 6 characters long.");
+                            return false;
+                        }
+                    
+                        if (!emailPattern.test(email)) {
+                            alert("Please enter a valid email address.");
+                            return false;
+                        }
+                    
+                        return true;
+                    }
+                    </script>
+                    
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>   

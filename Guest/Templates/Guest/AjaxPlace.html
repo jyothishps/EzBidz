@@ -1,0 +1,8 @@
+<select name="District" id="District">
+    <option>
+        ---SELECT---
+    </option>
+    {% for i in place %}
+    <option value="{{i.id}}">{{i.place_name}}</option>
+    {% endfor %}
+</select>

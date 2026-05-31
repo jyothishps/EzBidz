@@ -1,0 +1,248 @@
+{% load static %}
+{% block content %}
+{% include 'Seller/Head.html' %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seller Details</title>
+  <style>
+    /* General Styling */
+    /* Center the profile section */
+    .container2 {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      /* Full viewport height */
+      padding: 20px;
+      background-color: #f8f9fa;
+      /* Optional: Add a light background */
+    }
+
+    /* General Styling */
+    .profile-card {
+      background-color: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+      margin-left:110%;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      width: 100%;
+      max-width: 400px;
+      /* Limit the width for better readability */
+    }
+
+    .profile-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .profile-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    .profile-table th,
+    .profile-table td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .profile-table th {
+      background-color: #f8f9fa;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .profile-table td {
+      color: #555;
+    }
+
+    .profile-photo,
+    .proof-photo {
+      border-radius: 50%;
+      border: 3px solid orange;
+      padding: 5px;
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+    }
+
+    .proof-photo {
+      border-radius: 10px;
+      border: 2px solid #28a745;
+      width: 200px;
+    }
+
+    .action-buttons {
+      padding-top: 20px;
+    }
+
+    .action-buttons {
+      padding-top: 20px;
+      text-align: center;
+      /* Center the buttons */
+    }
+
+    .btn-edit,
+    .btn-change-password {
+      display: inline-block;
+      padding: 10px 20px;
+      margin: 5px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      color: #fff;
+      /* White text for better contrast */
+    }
+
+    .btn-edit {
+      background-color: #007bff;
+      /* Blue color for Edit Profile */
+    }
+
+    .btn-edit:hover {
+      background-color: #0056b3;
+      /* Darker blue on hover */
+      transform: translateY(-2px);
+      /* Slight lift effect */
+      color: white;
+    }
+
+    .btn-change-password {
+      background-color: #28a745;
+      /* Green color for Change Password */
+    }
+
+    .btn-change-password:hover {
+      color: white;
+      background-color: #218838;
+      /* Darker green on hover */
+      transform: translateY(-2px);
+      /* Slight lift effect */
+    }
+
+    /* Optional: Add a subtle shadow to buttons */
+    .btn-edit,
+    .btn-change-password {
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-edit:hover,
+    .btn-change-password:hover {
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+
+      .profile-table th,
+      .profile-table td {
+        padding: 8px;
+      }
+
+      .profile-photo,
+      .proof-photo {
+        width: 80px;
+        height: 80px;
+      }
+
+      .btn-edit,
+      .btn-change-password {
+        padding: 8px 16px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Page Title -->
+  <div class="page-title dark-background" data-aos="fade">
+    <div class="container position-relative">
+      <h1>Profile</h1>
+      <nav class="breadcrumbs">
+        <ol>
+          <li><a href="index.html">Home</a></li>
+          <li class="current">Profile</li>
+        </ol>
+      </nav>
+    </div>
+  </div><!-- End Page Title -->
+
+  <!-- Portfolio Details Section -->
+  <section id="portfolio-details" class="portfolio-details section">
+
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+      <div class="row gy-4">
+
+
+
+          <div class="col-lg-4">
+            <div class="portfolio-info profile-card" data-aos="fade-up" data-aos-delay="200">
+              <h3>Profile</h3>
+              <table class="profile-table">
+                <tr align="center">
+                  <td colspan="2">
+                      <a href="{{ r.seller_photo.url }}" target="_blank">
+                          <img src="{{ r.seller_photo.url }}" alt="User Photo" class="profile-photo">
+                      </a>
+                  </td>
+              </tr>
+              
+                <tr>
+                  <th>Name:</th>
+                  <td>{{ r.seller_name }}</td>
+                </tr>
+                <tr>
+                  <th>Email:</th>
+                  <td>{{ r.seller_email }}</td>
+                </tr>
+                <tr>
+                  <th>Address:</th>
+                  <td>{{ r.seller_address }}</tr>
+                </tr>
+                <tr>
+                  <th>Contact:</th>
+                  <td>{{ r.seller_contact }}</td>
+                </tr>
+                <tr align="center">
+                  <td colspan="2">
+                    <a href="{{ r.seller_proof.url }}" target="_blank">
+                      <img src="{{ r.seller_proof.url }}" alt="Seller Proof" class="proof-photo">
+                    </a>
+                  </td>
+                </tr>                
+                <tr align="center">
+                  <td colspan="2" class="action-buttons">
+                    <a href="{% url 'Seller:sellereditprofile' %}" class="btn-edit">Edit Profile</a>
+                    <a href="{% url 'Seller:sellerchangepassword' %}" class="btn-change-password">Change Password</a>
+                  </td>
+                </tr>
+              </table>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section><!-- /Portfolio Details Section -->
+
+</body>
+
+</html>
+
+{% include 'Seller/Foot.html' %}
+{% endblock %}
